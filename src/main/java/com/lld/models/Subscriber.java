@@ -1,34 +1,28 @@
 package com.lld.models;
 
 import java.util.UUID;
-import com.lld.services.Notification;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
+public class Subscriber implements Observer{
 
-@Getter
-@Setter
-@Builder
-@AllArgsConstructor
-public class Subscriber {
     private String id;
-    private String name;
-    private String email;
-    private SubscriberType subscriberType;
+    private SubType subType;
     private Notification notification;
 
-    public Subscriber(String name, String email, SubscriberType type, NotificationType notificationType) {
+    public Subscriber(SubType sub, Notification notification){
         this.id = UUID.randomUUID().toString();
-        this.name = name;
-        this.email = email;
-        this.subscriberType = type;
-
-        this.notification = NotificationFactory.getInstance(notificationType);
+        this.subType = sub;
+        this.notification = notification;
     }
 
-    public void notify(String message) {
-        notification.notifyMessage(message);
+    public SubType getSubType(){
+        return this.subType;
     }
+    public String getId(){
+        return this.id;
+    }
+
+    @Override
+    public void notify(Message msg) {
+        notification.notify(msg.getMessage());
+    } 
 }

@@ -1,36 +1,31 @@
 package com.lld.models;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
-
-@Getter
-@Setter
-@Builder
-@AllArgsConstructor
 public class Publisher {
-    private String id;
-    private String name;
-    private PublisherType publisherType;
-    private List<Topic> topics;
+   private String id;
+   private String name;
+   // general info
+   private List<Topic> topics;
+   
+   public Publisher(String name){
+       this.id = UUID.randomUUID().toString();
+       this.name = name;
+       this.topics = new CopyOnWriteArrayList<>();
+       // to maintain no fuck ups
+   }
 
-    public Publisher(String name, PublisherType type) {
-        this.id = UUID.randomUUID().toString();
-        this.name = name;
-        this.publisherType = type;
-        this.topics = new ArrayList<>();
-    }
+   public String getID(){
+       return this.id;
+   }
 
-    public Publisher() {
-        this.topics = new ArrayList<>();
-    }
+   public List<Topic> getTopics(){
+       return this.topics;
+   }
 
-    public void addTopic(Topic topic) {
+   public void addTopic(Topic topic){
         this.topics.add(topic);
-    }
+   }
 }
